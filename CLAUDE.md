@@ -1,6 +1,6 @@
 # Family infyner
 
-Task `pages` in `pages.py`; parser `parse.py`, tested on `tests/pages/`. Add a company list as `data/<list>.tsv.gz` and a project in `family.py`. Running Setup resets workers and speed to the values in family.py. Only /company/ pages: never the paid tabs, never a login, never a challenge solver.
+Task `pages` in `pages.py`; parser `parse.py`, tested on `tests/pages/`. Task `people` in `people.py` (director profiles by DIN); parser `people_parse.py`. Add a company list as `data/<list>.tsv.gz` and a project in `family.py`. Running Setup resets workers and speed to the values in family.py. Only /company/ and /people-profile/ pages: never the paid tabs, never a login, never a challenge solver.
 
 # CLAUDE.md: how this repo works (s1d-labs scrape pool family)
 

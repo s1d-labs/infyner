@@ -30,6 +30,12 @@ PROJECTS = [
      "list": "graph_priority", "task": "corpdir", "target": "www.corporatedir.com", "env": {},
      "probe": f"{FAMILY}:www.corporatedir.com", "unit_label": "batch", "record_label": "company", "max_workers": 10,
      "threads": 3, "delay_ms": 400},
+    # Director profiles by DIN (/people-profile/, public part only): every DIN on the graph and corpdir company pages, so each
+    # director's other current companies join the graph. Sorted by DIN.
+    {"name": f"{FAMILY}-people", "title": "Director profiles: current companies of each DIN on the graph companies",
+     "list": "people_graph", "task": "people", "target": "www.infyner.com", "env": {}, "probe": f"{FAMILY}:www.infyner.com",
+     # 2 threads at 0.3 s from one IP drew a 403 after ~165 pages (2026-12-13): one thread, 1.5 s apart, 4 workers
+     "unit_label": "batch", "record_label": "director", "max_workers": 4, "threads": 1, "delay_ms": 1500},
 ]
 PROBES = [{"name": f"{FAMILY}:www.infyner.com", "url": "https://www.infyner.com/robots.txt", "expect": "Disallow"},
           {"name": f"{FAMILY}:www.corporatedir.com", "url": "https://www.corporatedir.com/robots.txt", "expect": "ser"}]
